@@ -21,6 +21,7 @@ A powerful  and easy to use WPF library for drawing Sankey diagram.
             NodeBrushes="{Binding SankeyNodeBrushes}"
             NodeLabels="{Binding SankeyNodeLabels}"
             NodeClick="SankeyNodeClick"
+            LinkClick="SankeyLinkClick"
             HighlightNode="{Binding HighlightSankeyNode}"
             HighlightLink="{Binding HighlightSankeyLink}" />
 ```
@@ -54,7 +55,9 @@ var datas = new List<SankeyDataRow>()
 `NodeLabels` maps the name of a node to the text its label shows, so two nodes can read alike while their
 names keep them apart; a node without an entry shows its name. A tooltip template reaches that text as
 `FromNode.DisplayName` and `ToNode.DisplayName`. `NodeClick` is raised when a
-node or its label is clicked, whatever the `HighlightMode`, and names the node in `SankeyNodeClickEventArgs.Name`.
+node or its label is clicked, whatever the `HighlightMode`, and names the node in `SankeyNodeClickEventArgs.Name`. `LinkClick` is raised when a link is clicked and names the nodes it flows between in
+`SankeyLinkClickEventArgs.From` and `.To`. A label answers a click on its whole box, not only on its letters, and
+nodes, labels and links show the hand cursor; a `Background` or `Cursor` in the `LabelStyle` takes the place of these.
 
 * the beauty of data visualization  
   <br />

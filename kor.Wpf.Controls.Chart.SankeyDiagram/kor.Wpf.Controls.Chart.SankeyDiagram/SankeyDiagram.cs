@@ -368,6 +368,17 @@ namespace kor.Wpf.Controls.Chart
 
         public static readonly RoutedEvent NodeClickEvent = EventManager.RegisterRoutedEvent("NodeClick", RoutingStrategy.Bubble, typeof(SankeyNodeClickEventHandler), typeof(SankeyDiagram));
 
+        /// <summary>
+        /// raised when the left mouse button is released over a link, whatever the HighlightMode
+        /// </summary>
+        public event SankeyLinkClickEventHandler LinkClick
+        {
+            add { AddHandler(LinkClickEvent, value); }
+            remove { RemoveHandler(LinkClickEvent, value); }
+        }
+
+        public static readonly RoutedEvent LinkClickEvent = EventManager.RegisterRoutedEvent("LinkClick", RoutingStrategy.Bubble, typeof(SankeyLinkClickEventHandler), typeof(SankeyDiagram));
+
         #endregion
 
         #region initial settings
