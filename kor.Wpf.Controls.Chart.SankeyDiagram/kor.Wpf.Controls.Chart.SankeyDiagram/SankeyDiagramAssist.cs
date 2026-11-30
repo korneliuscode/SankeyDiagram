@@ -102,6 +102,7 @@ namespace kor.Wpf.Controls.Chart
                         shape.MouseLeave += LinkMouseLeave;
                         shape.MouseLeftButtonUp += LinkMouseLeftButtonUp;
                         shape.Tag = new SankeyLinkFinder(data.From, data.To);
+                        shape.SetCurrentValue(FrameworkElement.CursorProperty, Cursors.Hand);
                         shape.Fill =
                             diagram.UsePallette != SankeyPalette.None ?
                                 styleManager.GetLinkBrush(toNode)
@@ -122,6 +123,12 @@ namespace kor.Wpf.Controls.Chart
             var label = new TextBlock() { Text = displayName };
             var shape = new Rectangle();
             label.Tag = shape.Tag = name;
+
+            // a label answers a click on its whole box, not only on the strokes of its letters;
+            // a background of the LabelStyle still takes the place of this one
+            label.SetCurrentValue(TextBlock.BackgroundProperty, Brushes.Transparent);
+            label.SetCurrentValue(FrameworkElement.CursorProperty, Cursors.Hand);
+            shape.SetCurrentValue(FrameworkElement.CursorProperty, Cursors.Hand);
 
             // for highlighting or other actions
             shape.MouseEnter += NodeMouseEnter;
@@ -753,10 +760,14 @@ namespace kor.Wpf.Controls.Chart
 
         private void LinkMouseLeftButtonUp(object sender, MouseEventArgs e)
         {
+            var link = (SankeyLinkFinder)((Path)e.OriginalSource).Tag;
+
             if (diagram.HighlightMode == HighlightMode.MouseLeftButtonUp)
             {
-                diagram.SetCurrentValue(SankeyDiagram.HighlightLinkProperty, (SankeyLinkFinder)((Path)e.OriginalSource).Tag);
+                diagram.SetCurrentValue(SankeyDiagram.HighlightLinkProperty, link);
             }
+
+            diagram.RaiseEvent(new SankeyLinkClickEventArgs(SankeyDiagram.LinkClickEvent, diagram, link.From, link.To));
         }
 
         private void NodeMouseEnter(object sender, MouseEventArgs e)
